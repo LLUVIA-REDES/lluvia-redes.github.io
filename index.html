@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLUVIA REDES · Conectando ideas, compartiendo conocimientos</title>
+<meta name="description" content="Un espacio donde la tecnología, las ideas y la creatividad se conectan para compartir conocimientos.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== ENCABEZADO Y MENÚ ===== -->
+<header class="site-header">
+  <a class="brand" href="#inicio"><img src="img/logo.svg" alt="" width="34" height="34"><span>LLUVIA REDES</span></a>
+  <nav id="menu" aria-label="Menú principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#navidad">Navidad y Año Nuevo</a>
+    <a href="#publicaciones" data-group="tecnologia">Tecnología</a>
+    <a href="#publicaciones" data-group="programacion">Programación</a>
+    <a href="#robotica">Robótica</a>
+    <a href="#educacion">Educación</a>
+    <a href="#computacion">Computación</a>
+    <a href="#biblioteca">Biblioteca</a>
+    <a href="#reflexiones">Reflexiones</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button id="themeBtn" class="icon-btn" type="button" aria-label="Cambiar entre modo claro y oscuro">◐</button>
+  <button id="burger" class="icon-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
+</header>
+
+<main>
+<!-- ===== INICIO ===== -->
+<section id="inicio" class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="chip-line">&lt;/&gt; tecnología · ideas · creatividad</p>
+    <h1>Bienvenidos a <span class="glow-text">LLUVIA REDES</span></h1>
+    <p class="hero-text">Un espacio donde la tecnología, las ideas y la creatividad se conectan para compartir conocimientos, descubrir nuevas posibilidades y aprender algo nuevo cada día.</p>
+    <p class="slogan">«Conectando ideas, compartiendo conocimientos»</p>
+    <div class="btn-row">
+      <a class="btn primary" href="#publicaciones">Explorar publicaciones</a>
+      <a class="btn ghost" href="#navidad">Navidad y Año Nuevo 2027</a>
+    </div>
+    <p class="signature">Paola Churqui</p>
+  </div>
+</section>
+
+<!-- ===== COMPETENCIAS ===== -->
+<section id="competencias" class="wrap">
+  <h2>Qué se aprende en Sistemas Informáticos</h2>
+  <p class="lead">Un recorrido por las áreas que une esta profesión: tecnología, ética y creatividad.</p>
+  <div class="grid" id="compCards"></div>
+</section>
+
+<!-- ===== NAVIDAD Y AÑO NUEVO ===== -->
+<section id="navidad" class="xmas">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Navidad y Año Nuevo 2027</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tree" viewBox="0 0 120 150"><polygon points="60,6 68,26 90,26 72,38 80,58 60,46 40,58 48,38 30,26 52,26" fill="#f5c451"/><path d="M60 40 L88 84 H72 L100 120 H20 L48 84 H32 Z" fill="#1e7a45"/><rect x="54" y="120" width="12" height="22" fill="#7a4a24"/><circle cx="52" cy="78" r="4" fill="#e04b4b"/><circle cx="70" cy="100" r="4" fill="#f5c451"/><circle cx="40" cy="108" r="4" fill="#5ee7ff"/><circle cx="82" cy="112" r="4" fill="#e04b4b"/></symbol></svg>
+    <div class="trees" aria-hidden="true"><svg class="t1"><use href="#tree"/></svg><svg class="t2"><use href="#tree"/></svg><svg class="t3"><use href="#tree"/></svg></div>
+    <blockquote class="xmas-msg">Que esta Navidad nos recuerde el valor de compartir, agradecer y mantener la esperanza. Que el Año Nuevo 2027 llegue con nuevas oportunidades, aprendizajes, salud, paz y muchos motivos para sonreír.</blockquote>
+
+    <figure class="xcard">
+      <img src="img/tarjeta-navidena.jpg" alt="Tarjeta navideña dibujada a mano: una mano verde sostiene un adorno rojo con la frase Feliz Navidad sobre un árbol en zigzag" width="800" height="1313">
+      <figcaption><a class="btn" href="img/tarjeta-navidena-hd.png" download="tarjeta-navidena-paola-churqui.png">Descargar tarjeta</a><div class="btn-row share-row" id="xcardShare"></div></figcaption>
+    </figure>
+    <div class="card-maker">
+      <div class="maker-form">
+        <h3>Crea tu tarjeta digital</h3>
+        <label for="toName">Para quién es</label>
+        <input id="toName" type="text" maxlength="30" placeholder="Escribe un nombre">
+        <label for="cardMsg">Mensaje</label>
+        <select id="cardMsg"></select>
+        <div class="swatches" role="group" aria-label="Estilo de tarjeta">
+          <button type="button" class="sw" data-style="clasica" aria-label="Estilo clásico" aria-pressed="true"></button>
+          <button type="button" class="sw" data-style="noche" aria-label="Estilo noche" aria-pressed="false"></button>
+          <button type="button" class="sw" data-style="oro" aria-label="Estilo dorado" aria-pressed="false"></button>
+        </div>
+        <div class="btn-row share-row" id="xmasShare"></div>
+      </div>
+      <article class="greeting clasica" id="greeting" aria-live="polite">
+        <svg class="g-tree" aria-hidden="true"><use href="#tree"/></svg>
+        <h3>¡Feliz Navidad!</h3>
+        <p class="g-to" id="gTo"></p>
+        <p class="g-msg" id="gMsg"></p>
+        <p class="g-year">¡Y un próspero Año Nuevo 2027!</p>
+        <p class="g-sign">Con mucho cariño · Paola Churqui</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECNOLOGÍA Y PROGRAMACIÓN ===== -->
+<section id="publicaciones" class="wrap">
+  <h2>Tecnología y Programación</h2>
+  <p class="lead">Publicaciones para aprender paso a paso. Busca por tema o filtra por categoría.</p>
+  <div class="tools">
+    <label class="sr" for="search">Buscar publicaciones</label>
+    <input id="search" type="search" placeholder="Buscar: SQL, PHP, Git…">
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  </div>
+  <p id="filterInfo" class="filter-info" hidden>Mostrando: <b id="filterName"></b> <button type="button" class="chip" id="clearFilter">Quitar filtro</button></p>
+  <div class="grid" id="posts"></div>
+  <p class="empty" id="empty" hidden>No encontramos publicaciones con esa búsqueda. Prueba con otra palabra o elige «Todas».</p>
+</section>
+
+<!-- ===== ROBÓTICA Y EDUCACIÓN ===== -->
+<section id="robotica" class="band">
+  <div class="wrap">
+    <h2>Robótica</h2>
+    <p class="lead">Aprender haciendo: circuitos, sensores y pequeños robots.</p>
+    <div class="grid" id="roboCards"></div>
+  </div>
+</section>
+<section id="educacion" class="wrap">
+  <h2>Educación</h2>
+  <p class="lead">Recursos y actividades para estudiantes y docentes.</p>
+  <div class="grid" id="eduCards"></div>
+  <h3 class="sub">Plan de estudios interactivo</h3>
+  <p class="lead">Elige un año y toca una materia para ver sus unidades temáticas.</p>
+  <div class="chips" id="planTabs" role="group" aria-label="Año de formación"></div>
+  <div class="grid" id="plan"></div>
+  <h3 class="sub">Mini laboratorio: sistemas de numeración</h3>
+  <div class="lab">
+    <label for="decIn">Escribe un número decimal (0 a 65535)</label>
+    <input id="decIn" type="number" min="0" max="65535" value="25">
+    <div class="bits" id="bits" aria-live="polite"></div>
+    <ul id="labOut"></ul>
+  </div>
+  <h3 class="sub">Mini laboratorio: compuertas lógicas</h3>
+  <div class="lab">
+    <label><input type="checkbox" id="gA"> Entrada A (1 = activada)</label>
+    <label><input type="checkbox" id="gB"> Entrada B (1 = activada)</label>
+    <ul id="gOut"></ul>
+  </div>
+</section>
+
+<!-- ===== COMPUTACIÓN PRÁCTICA ===== -->
+<section id="computacion" class="wrap">
+  <h2>Computación práctica</h2>
+  <p class="lead">Herramientas de uso diario explicadas paso a paso: documentos, hojas de cálculo, presentaciones, programación con bloques, diseño vectorial y mapas mentales.</p>
+  <div class="grid" id="compuCards"></div>
+</section>
+
+<!-- ===== BIBLIOTECA EN INTERNET ===== -->
+<section id="biblioteca" class="band">
+  <div class="wrap">
+    <h2>Biblioteca en internet</h2>
+    <p class="lead">Sitios recomendados para seguir aprendiendo. Cada tarjeta abre la página original en otra pestaña: LLUVIA REDES solo guarda el enlace y no aloja ni copia esos contenidos.</p>
+    <div class="chips" id="libTabs" role="group" aria-label="Categorías de la biblioteca"></div>
+    <div class="grid" id="libCards"></div>
+  </div>
+</section>
+
+<!-- ===== REFLEXIONES ===== -->
+<section id="reflexiones" class="band">
+  <div class="wrap narrow">
+    <h2>Reflexiones</h2>
+    <figure class="quote"><blockquote id="quoteText"></blockquote><figcaption id="quoteBy"></figcaption></figure>
+    <button class="btn ghost" id="quoteBtn" type="button">Otra frase</button>
+    <div id="reflexList" class="reflex-list"></div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto" class="wrap narrow">
+  <h2>Contacto</h2>
+  <p class="lead">¿Qué tema te gustaría aprender aquí? Cuéntalo en una línea. Este sitio no pide ni muestra datos personales.</p>
+  <form id="ideaForm">
+    <label for="idea">Tu idea o sugerencia</label>
+    <textarea id="idea" rows="3" maxlength="240" required></textarea>
+    <button class="btn primary" type="submit">Enviar idea</button>
+    <p id="ideaOk" class="ok" role="status" hidden>¡Gracias! Tu idea quedó guardada en este navegador.</p>
+  </form>
+  <h3>Comparte LLUVIA REDES</h3>
+  <div class="btn-row share-row" id="siteShare"></div>
+</section>
+</main>
+
+<footer class="site-footer"><strong>LLUVIA REDES</strong> · «Conectando ideas, compartiendo conocimientos» · Paola Churqui</footer>
+
+<!-- Ventana de lectura de publicaciones -->
+<dialog id="modal"><article><button class="icon-btn close" id="modalClose" type="button" aria-label="Cerrar">✕</button><div id="modalBody"></div></article></dialog>
+<button id="toTop" class="icon-btn" type="button" aria-label="Volver al inicio" hidden>↑</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
