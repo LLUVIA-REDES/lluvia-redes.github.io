@@ -235,192 +235,8 @@ const COMPUTACION = [
     list: ['Conocer el entorno: la ventana principal, las vistas y la barra de herramientas.', 'Crear un mapa: empieza por el concepto principal y conecta ideas con palabras de enlace que expliquen la relación.', 'Ventana de estilos: cambia colores, formas y tipos de letra para darle orden y claridad.', 'Imágenes y recursos: agrega fotos, enlaces o archivos a cada concepto para completar tu estudio.'] }
 ];
 
-
-// ===== Ampliación v2: categorías nuevas, publicaciones, tutoriales, proyectos y malla =====
-Object.assign(CATS, {
-  digital:  { label: 'Tecnología y mundo digital',  glyph: 'AI',  hue: 215 },
-  ciencia:  { label: 'Ciencia y descubrimientos',   glyph: '⚛',   hue: 190 },
-  creativa: { label: 'Creatividad y diseño',        glyph: '✎',   hue: 45 },
-  cultura:  { label: 'Cultura y conocimientos',     glyph: 'Aa',  hue: 20 },
-  vida:     { label: 'Vida cotidiana',              glyph: '☀',   hue: 95 },
-  educ:     { label: 'Educación y aprendizaje',     glyph: '✦',   hue: 260 }
-});
-// Enlaces de referencia por categoría (solo sitios oficiales o educativos reconocidos).
-const REFS = {
-  web: [['MDN Web Docs', 'https://developer.mozilla.org/es/']], php: [['Manual de PHP', 'https://www.php.net/manual/es/']],
-  sql: [['SQLBolt', 'https://sqlbolt.com/'], ['Documentación de MySQL', 'https://dev.mysql.com/doc/']],
-  apps: [['Android Developers', 'https://developer.android.com/'], ['Flutter', 'https://docs.flutter.dev/']],
-  redes: [['Cisco Networking Academy', 'https://www.netacad.com/']], tools: [['Git: el libro oficial', 'https://git-scm.com/book/es/v2']],
-  digital: [['Cisco Networking Academy', 'https://www.netacad.com/']],
-  ciencia: [['PhET Simulaciones', 'https://phet.colorado.edu/es/'], ['Khan Academy: ciencias', 'https://es.khanacademy.org/science']],
-  creativa: [['GIMP', 'https://www.gimp.org/'], ['Krita', 'https://krita.org/es/']],
-  cultura: [['Biblioteca Virtual Miguel de Cervantes', 'https://www.cervantesvirtual.com/']],
-  educ: [['Khan Academy', 'https://es.khanacademy.org/']]
-};
-// Publicaciones nuevas (introducciones generales; se amplían con el tiempo).
-const NEW_POSTS = [
-  { title: 'Inteligencia artificial: qué es y cómo usarla con criterio', cat: 'digital', group: 'tecnologia', featured: true, tags: ['IA', 'cultura digital'],
-    desc: 'Una herramienta poderosa que también se equivoca.',
-    body: 'La inteligencia artificial reúne sistemas capaces de reconocer patrones, generar texto o imágenes y ayudar en tareas que antes requerían personas. Puede equivocarse, inventar datos o reflejar sesgos, así que conviene verificar lo importante en fuentes confiables y no compartir información privada. Úsala como apoyo para aprender y crear, no para reemplazar tu criterio.' },
-  { title: 'Phishing: cómo reconocer mensajes falsos', cat: 'digital', group: 'tecnologia', tags: ['seguridad digital', 'correo'],
-    desc: 'Señales de alerta antes de hacer clic.',
-    body: 'El phishing intenta engañarte para que entregues contraseñas o datos. Desconfía de mensajes con urgencia, amenazas, premios inesperados, remitentes extraños, errores de redacción o enlaces que no coinciden con el sitio oficial. Ante la duda, no abras el enlace: entra por tu cuenta al sitio oficial o consulta por otro canal.' },
-  { title: 'El método científico en cinco pasos', cat: 'ciencia', group: 'ciencia', featured: true, tags: ['método científico', 'curiosidad'],
-    desc: 'Cómo la ciencia convierte preguntas en conocimiento.',
-    body: 'Una versión habitual del método parte de observar, formular una pregunta y proponer una hipótesis. Luego se hace un experimento o una medición, se analizan los resultados y se concluye si la hipótesis se sostiene. Lo importante es que otras personas puedan repetir el procedimiento y obtener resultados comparables.' },
-  { title: 'Por qué existen las estaciones del año', cat: 'ciencia', group: 'ciencia', tags: ['astronomía', 'Tierra'],
-    desc: 'No depende de qué tan cerca está la Tierra del Sol.',
-    body: 'Las estaciones se producen porque el eje de la Tierra está inclinado unos 23,5 grados. Según la época del año, cada hemisferio recibe la luz solar de forma más directa o más inclinada, y por eso cambian la duración de los días y las temperaturas. La distancia al Sol varía poco y no es la causa.' },
-  { title: 'El ciclo del agua', cat: 'ciencia', group: 'ciencia', tags: ['medioambiente', 'agua'],
-    desc: 'El viaje continuo del agua por el planeta.',
-    body: 'El calor del Sol evapora el agua de mares, ríos y suelos; el vapor sube, se enfría y se condensa en nubes; después cae como lluvia, nieve o granizo. Parte escurre hacia ríos, parte se infiltra y alimenta las aguas subterráneas, y el ciclo vuelve a empezar. Cuidar el agua es cuidar este ciclo.' },
-  { title: 'El círculo cromático y las combinaciones de color', cat: 'creativa', group: 'creatividad', tags: ['diseño', 'color'],
-    desc: 'Una guía rápida para elegir colores que funcionan juntos.',
-    body: 'El círculo cromático ordena los colores en una rueda. Los colores opuestos (complementarios) generan contraste, los vecinos (análogos) dan armonía y suavidad. Para un diseño equilibrado, usa un color dominante, uno secundario y un acento, y revisa que el texto tenga suficiente contraste con el fondo.' },
-  { title: 'La regla de los tercios en fotografía', cat: 'creativa', group: 'creatividad', tags: ['fotografía', 'composición'],
-    desc: 'Una forma sencilla de componer mejores fotos.',
-    body: 'Imagina la foto dividida por dos líneas horizontales y dos verticales. Colocar el sujeto en una de las intersecciones, o el horizonte sobre una de las líneas, suele dar una imagen más dinámica que centrarlo todo. Es una guía, no una ley: puedes romperla cuando tengas una buena razón.' },
-  { title: 'Los idiomas de Bolivia', cat: 'cultura', group: 'cultura', tags: ['Bolivia', 'lengua', 'tradiciones'],
-    desc: 'Una riqueza lingüística reconocida por la Constitución.',
-    body: 'La Constitución Política del Estado de 2009 reconoce como idiomas oficiales el castellano y los idiomas de las naciones y pueblos indígena originario campesinos, que enumera en su artículo 5: son 36. Entre los más hablados están el quechua, el aymara y el guaraní. Conocerlos y respetarlos es parte de conocer el país.' },
-  { title: 'Cómo hacer un buen resumen', cat: 'cultura', group: 'cultura', tags: ['lengua', 'comunicación'],
-    desc: 'Entender un texto y contarlo con tus palabras.',
-    body: 'Lee primero completo, subraya la idea principal y las ideas secundarias, y luego escribe el resumen con tus propias palabras, sin copiar frases. Un buen resumen es más corto que el original, conserva el sentido y mantiene el orden de las ideas.' },
-  { title: 'La técnica Pomodoro para organizar el tiempo', cat: 'vida', group: 'vida', featured: true, tags: ['organización', 'hábitos'],
-    desc: 'Trabajar con intervalos cortos y descansos.',
-    body: 'Se trabaja 25 minutos concentrado en una sola tarea y se descansa 5. Después de cuatro rondas, se toma un descanso más largo. Los intervalos cortos ayudan a empezar y a mantener la atención. Si 25 minutos no te sirven, ajusta la duración a lo que mejor te funcione.' },
-  { title: 'Presupuesto personal: la regla 50/30/20', cat: 'vida', group: 'vida', tags: ['finanzas personales', 'ahorro'],
-    desc: 'Una guía sencilla para ordenar tus ingresos.',
-    body: 'Es una guía aproximada: destinar cerca del 50 % de los ingresos a necesidades (vivienda, comida, transporte), 30 % a gustos y 20 % a ahorro o a pagar deudas. Cada persona tiene una realidad distinta, así que úsala como punto de partida y ajústala; lo esencial es saber en qué se va el dinero.' },
-  { title: 'Técnicas de estudio: recuperación activa y repaso espaciado', cat: 'educ', group: 'educacion', tags: ['estudio', 'aprendizaje'],
-    desc: 'Estudiar mejor, no solo más tiempo.',
-    body: 'En vez de releer, intenta recordar sin mirar (recuperación activa) y explica el tema con tus palabras. Reparte los repasos en el tiempo (repaso espaciado) en lugar de estudiar todo la víspera. Dormir bien y hacer pausas también forman parte de aprender.' }
-];
-POSTS.unshift(...NEW_POSTS);
-POSTS.forEach(p => { p.date = p.date || '2026-12-06'; p.tags = p.tags || [CATS[p.cat].label.toLowerCase()]; });
-const _f = POSTS.find(p => p.title.startsWith('HTML, CSS')); if (_f) _f.featured = true;
-const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-
-// Áreas del conocimiento (cats = categorías de publicaciones; href = sección propia).
-const AREAS = [
-  { ico: '💻', t: 'Tecnología y mundo digital', d: 'Innovación, herramientas digitales, inteligencia artificial y seguridad.', cats: ['digital', 'redes', 'tools', 'test'], sub: ['IA', 'Seguridad digital', 'Internet y redes'] },
-  { ico: '⌨️', t: 'Programación y desarrollo', d: 'Web, bases de datos, aplicaciones, Git y pruebas.', cats: ['web', 'php', 'sql', 'apps'], sub: ['HTML, CSS y JS', 'PHP y SQL', 'Apps'] },
-  { ico: '📚', t: 'Educación y aprendizaje', d: 'Técnicas de estudio, recursos y actividades interactivas.', cats: ['educ'], href: '#educacion', sub: ['Estudio', 'Recursos', 'Juegos'] },
-  { ico: '🔭', t: 'Ciencia y descubrimientos', d: 'Curiosidades científicas, astronomía, medioambiente e inventos.', cats: ['ciencia'], sub: ['Astronomía', 'Medioambiente', 'Inventos'] },
-  { ico: '🤖', t: 'Robótica y electrónica', d: 'Arduino, sensores, automatización y proyectos paso a paso.', cats: [], href: '#robotica', sub: ['Arduino', 'Sensores', 'IoT'] },
-  { ico: '🎨', t: 'Creatividad y diseño', d: 'Diseño gráfico, fotografía, dibujo y herramientas de edición.', cats: ['creativa'], sub: ['Color', 'Fotografía', 'Ilustración'] },
-  { ico: '🌍', t: 'Cultura y conocimientos generales', d: 'Historia, geografía, literatura, lengua y tradiciones.', cats: ['cultura'], sub: ['Lengua', 'Tradiciones', 'Mundo'] },
-  { ico: '🌱', t: 'Vida cotidiana y aprendizaje personal', d: 'Organización, hábitos, finanzas básicas y emprendimiento.', cats: ['vida'], sub: ['Hábitos', 'Tiempo', 'Finanzas'] },
-  { ico: '💭', t: 'Reflexiones e inspiración', d: 'Pensamientos, frases y aprendizajes para seguir creciendo.', cats: [], href: '#reflexiones', sub: ['Frases', 'Reflexiones'] }
-];
-
-// Tutoriales de computación nuevos (los anteriores se conservan).
-const NEW_COMPU = [
-  { ico: '🗂️', glyph: 'WIN', hue: 205, tag: 'Tutorial · Windows', title: 'Windows y administración de archivos', desc: 'Carpetas, copiar, mover y encontrar tus archivos.',
-    body: 'Los archivos se guardan dentro de carpetas, como documentos en un archivador. Saber crear carpetas con nombres claros y mantenerlas ordenadas ahorra mucho tiempo.',
-    listTitle: 'Procedimiento paso a paso',
-    list: ['Abre el Explorador de archivos con las teclas Windows + E.', 'Entra a la carpeta donde quieres trabajar, por ejemplo Documentos.', 'Crea una carpeta: clic derecho > Nuevo > Carpeta (o Ctrl + Mayús + N) y escribe su nombre.', 'Copia (Ctrl + C) o corta (Ctrl + X) un archivo y pégalo (Ctrl + V) en otra carpeta.', 'Cambia un nombre con F2. Lo que borres va a la Papelera de reciclaje, de donde puedes restaurarlo.', 'Usa el cuadro de búsqueda del Explorador para encontrar un archivo por su nombre.'],
-    sections: [['Objetivo', 'Organizar y encontrar tus archivos sin perderlos.'], ['Ejemplo práctico', 'Crea la carpeta «Tareas» con las subcarpetas «Matemática» y «Computación» y guarda en ellas un archivo de cada materia.'], ['Actividad para practicar', 'Ordena tu carpeta Descargas: crea tres carpetas por tipo (documentos, imágenes, otros) y mueve cada archivo donde corresponda.'], ['Recomendaciones', 'Usa nombres claros, evita guardar todo en el escritorio y haz copias de seguridad de lo importante.']] },
-  { ico: '🌐', glyph: 'WEB', hue: 160, tag: 'Tutorial · Internet', title: 'Internet y navegadores', desc: 'Buscar bien, guardar marcadores y navegar con seguridad.',
-    body: 'El navegador es el programa que te permite visitar páginas web. Aprender a buscar con palabras precisas y a reconocer sitios seguros hace la diferencia.',
-    listTitle: 'Procedimiento paso a paso',
-    list: ['Escribe la dirección en la barra superior o tu búsqueda con palabras clave concretas.', 'Abre una pestaña nueva con Ctrl + T para no perder la página actual.', 'Guarda una página que te interesa como marcador con Ctrl + D.', 'Revisa el historial con Ctrl + H si quieres volver a algo que viste.', 'Comprueba que la dirección empiece con https y que el nombre del sitio sea el correcto antes de ingresar datos.', 'Para navegar sin guardar historial usa una ventana privada (Ctrl + Mayús + N en Chrome y Edge).'],
-    sections: [['Objetivo', 'Buscar información útil y navegar con seguridad.'], ['Ejemplo práctico', 'Busca «ciclo del agua para niños» y compara dos resultados: ¿quién lo publica y cuándo?'], ['Actividad para practicar', 'Encuentra la misma información en tres sitios distintos y decide cuál es el más confiable y por qué.'], ['Recomendaciones', 'Contrasta datos importantes, desconfía de ofertas increíbles y mantén el navegador actualizado.']] },
-  { ico: '✉️', glyph: '@', hue: 25, tag: 'Tutorial · Correo', title: 'Correo electrónico', desc: 'Escribir, adjuntar y reconocer correos sospechosos.',
-    body: 'El correo electrónico sirve para comunicarte de forma formal y enviar archivos. Un buen mensaje tiene asunto claro, saludo, contenido breve y despedida.',
-    listTitle: 'Procedimiento paso a paso',
-    list: ['Pulsa «Redactar» o «Nuevo mensaje».', 'En «Para» escribe el destinatario; usa CCO (copia oculta) si no quieres mostrar las direcciones de otras personas.', 'Escribe un asunto claro, por ejemplo «Entrega de tarea de Computación».', 'Redacta el mensaje con saludo, el contenido y una despedida.', 'Adjunta archivos con el clip y revisa que sea el archivo correcto.', 'Relee el mensaje y envía.'],
-    sections: [['Objetivo', 'Comunicarte por correo de forma clara y segura.'], ['Ejemplo práctico', 'Escribe un correo a un compañero pidiéndole una guía de estudio, con asunto, saludo y agradecimiento.'], ['Actividad para practicar', 'Identifica en tu bandeja un mensaje de publicidad y uno importante, y explica cómo los distingues.'], ['Recomendaciones', 'No abras adjuntos inesperados, no compartas contraseñas y revisa el remitente real antes de responder.']] },
-  { ico: '☁️', glyph: 'G', hue: 215, tag: 'Tutorial · Google', title: 'Herramientas de Google', desc: 'Drive, Documentos, Hojas, Presentaciones y Formularios.',
-    body: 'Las herramientas de Google funcionan en el navegador y guardan tu trabajo en la nube, de modo que puedes seguir desde cualquier dispositivo y colaborar con otras personas.',
-    listTitle: 'Procedimiento paso a paso',
-    list: ['Inicia sesión con tu cuenta de Google y entra a Drive.', 'Crea un archivo con «Nuevo»: Documentos (texto), Hojas de cálculo, Presentaciones o Formularios.', 'Escribe o diseña; el trabajo se guarda automáticamente.', 'Pulsa «Compartir» y elige si cada persona podrá ver, comentar o editar.', 'Descarga tu archivo en otro formato desde Archivo > Descargar, si lo necesitas.'],
-    sections: [['Objetivo', 'Crear y compartir documentos en la nube trabajando en equipo.'], ['Ejemplo práctico', 'Crea un formulario de tres preguntas para elegir el tema de un trabajo grupal y comparte el enlace.'], ['Actividad para practicar', 'Escribe un texto en Documentos, compártelo con permiso de comentar y pide a alguien que te deje una sugerencia.'], ['Recomendaciones', 'Elige el permiso mínimo necesario, no compartas enlaces con datos personales y revisa quién tiene acceso.']] },
-  { ico: '🧘', glyph: '♥', hue: 120, tag: 'Tutorial · Hábitos digitales', title: 'Uso responsable de dispositivos', desc: 'Tiempo de pantalla, postura, privacidad y respeto en línea.',
-    body: 'Usar bien la tecnología significa cuidar el cuerpo, la privacidad y a los demás. Pequeños hábitos hacen mucha diferencia a lo largo del tiempo.',
-    listTitle: 'Buenos hábitos',
-    list: ['Haz pausas: cada 20 minutos mira algo lejano durante 20 segundos (regla 20-20-20).', 'Cuida la postura: espalda apoyada, pantalla a la altura de los ojos.', 'Usa contraseñas largas y distintas, y activa la verificación en dos pasos.', 'Piensa antes de publicar: lo que subes puede quedarse mucho tiempo en internet.', 'Respeta a las demás personas y no compartas fotos o datos ajenos sin permiso.', 'Fija horarios sin pantallas, sobre todo antes de dormir.'],
-    sections: [['Objetivo', 'Desarrollar hábitos sanos y seguros con la tecnología.'], ['Ejemplo práctico', 'Programa una alarma cada 45 minutos para levantarte y estirarte durante un trabajo largo en la computadora.'], ['Actividad para practicar', 'Revisa la configuración de privacidad de una de tus cuentas y anota tres cambios que harías.'], ['Recomendaciones', 'Si algo en línea te incomoda o te hace daño, cuéntaselo a una persona de confianza.']] },
-  { ico: '🛟', glyph: '?!', hue: 5, tag: 'Tutorial · Soporte', title: 'Solución de problemas frecuentes', desc: 'Qué hacer cuando la computadora o internet fallan.',
-    body: 'Muchos problemas tienen solución sencilla si se revisan en orden: primero lo más simple y después lo más complejo.',
-    listTitle: 'Procedimiento paso a paso',
-    list: ['Equipo lento o congelado: guarda tu trabajo y reinicia. Si un programa no responde, ciérralo desde el Administrador de tareas (Ctrl + Mayús + Esc).', 'Poco espacio: borra lo que no uses, vacía la papelera y pasa archivos pesados a un disco externo o a la nube.', 'Sin internet: comprueba que el wifi esté activado, reinicia el módem o router y vuelve a conectarte a la red.', 'Un programa falla: actualízalo o reinstálalo.', 'Comportamiento extraño: ejecuta un análisis con el antivirus.', 'Antes de reparar algo importante, haz una copia de seguridad de tus archivos.'],
-    sections: [['Objetivo', 'Resolver fallas comunes con calma y método.'], ['Ejemplo práctico', 'Tu computadora va lenta: revisa en el Administrador de tareas qué programa usa más memoria y ciérralo.'], ['Actividad para practicar', 'Escribe una lista de cinco pasos que seguirías si de pronto no tuvieras internet.'], ['Recomendaciones', 'Anota el mensaje de error exacto: te ayudará a encontrar la solución o a pedir ayuda.']] }
-];
-
-// Proyectos y experiencias reales documentados en el sitio.
-const PROYECTOS = [
-  { ico: '🌧️', glyph: 'LR', hue: 160, tag: 'Tecnología y programación', title: 'LLUVIA REDES: este sitio web', desc: 'Un espacio multidisciplinario hecho con HTML, CSS y JavaScript.',
-    body: 'Este sitio nació como un lugar personal para reunir y compartir conocimientos de diferentes áreas.',
-    sections: [['Objetivo', 'Crear un espacio claro, accesible y ampliable donde publicar tutoriales, recursos, proyectos y reflexiones.'], ['Herramientas utilizadas', 'HTML5, CSS3, JavaScript sin frameworks y GitHub Pages para la publicación.'], ['Proceso de desarrollo', 'Primero se definió la estructura y la identidad visual; luego se fue ampliando el contenido por áreas y se probaron los botones y el diseño en distintos tamaños de pantalla antes de publicar.'], ['Resultados', 'Un sitio estático, sin dependencias, con buscador general, filtros, modo claro y oscuro y contenido organizado por áreas.'], ['Aprendizajes', 'Probar cada función en un navegador real evita errores; conservar copias de respaldo permite mejorar sin miedo; y un buen contenido necesita una estructura simple para crecer.']] },
-  { ico: '🎄', glyph: '🎄', hue: 140, tag: 'Creatividad y diseño', title: 'Tarjeta navideña ilustrada', desc: 'Un dibujo hecho a mano convertido en tarjeta digital.',
-    img: 'img/tarjeta-navidena.jpg',
-    body: 'Un dibujo navideño hecho a mano, con una mano verde que sostiene un adorno rojo sobre un árbol en zigzag, se transformó en una tarjeta para compartir.',
-    sections: [['Objetivo', 'Convertir un dibujo en una tarjeta de felicitación digital, con dedicatoria, lista para enviar.'], ['Herramientas utilizadas', 'Dibujo a mano con colores y marcadores, fotografía del dibujo y edición de imagen para limpiar el fondo y avivar los colores.'], ['Proceso de desarrollo', 'Se fotografió el dibujo, se limpiaron el fondo y los bordes, se aumentó la intensidad del color y se añadieron un marco decorativo, luces y una dedicatoria.'], ['Resultados', 'Una tarjeta lista para compartir por mensaje o redes, disponible para descargar en la sección de Navidad.'], ['Aprendizajes', 'Un buen fondo limpio y una composición con espacio para el texto hacen que un dibujo funcione como diseño.']] }
-];
-
-// Malla de Redes y Telecomunicaciones. Formato: código|materia|requisito|E si es electiva|descripción general|temas separados por ;
-const MALLA_RAW = [
-`MAT-101|Cálculo I|||Estudia límites, derivadas e integrales de funciones de una variable, base de toda la ingeniería.|Límites y continuidad;Derivadas;Aplicaciones de la derivada;Integrales
-INF-119|Estructuras Discretas|||Matemática de lo contable: lógica, conjuntos y relaciones que sustentan la informática.|Lógica proposicional;Conjuntos;Relaciones y funciones;Grafos básicos
-INF-110|Introducción a la Informática|||Panorama de los sistemas de cómputo y primeros pasos en algoritmos y herramientas.|Componentes de un computador;Sistemas de numeración;Algoritmos;Herramientas de oficina
-FIS-100|Física I|||Mecánica clásica: describe el movimiento y las fuerzas.|Cinemática;Leyes de Newton;Trabajo y energía;Cantidad de movimiento
-LIN-100|Inglés Técnico I|||Vocabulario y lectura de textos técnicos en inglés.|Vocabulario técnico;Lectura de manuales;Tiempos verbales básicos`,
-`MAT-102|Cálculo II|MAT-101||Continúa con técnicas de integración, series y funciones de varias variables.|Técnicas de integración;Series;Funciones de varias variables
-MAT-103|Álgebra Lineal|INF-119||Vectores, matrices y sistemas de ecuaciones, esenciales para gráficos, señales y datos.|Matrices y determinantes;Sistemas lineales;Espacios vectoriales;Valores propios
-INF-120|Programación I|INF-110||Primeros programas: lógica, variables, control de flujo y funciones.|Algoritmos;Estructuras de control;Funciones;Arreglos
-FIS-102|Física II|FIS-100||Electricidad y magnetismo, base de la electrónica y las telecomunicaciones.|Campo eléctrico;Circuitos de corriente continua;Campos magnéticos;Inducción
-LIN-101|Inglés Técnico II|LIN-100||Amplía la lectura y la escritura técnicas en inglés.|Documentación técnica;Redacción de informes;Vocabulario de redes`,
-`INF-211|Arquitectura de Computadores|INF-120, FIS-102||Cómo está organizado un computador por dentro: procesador, memoria y entrada/salida.|Procesador y registros;Jerarquía de memoria;Buses;Entrada y salida
-INF-210|Programación II|INF-120, MAT-103||Programación orientada a objetos y estructuras más complejas.|Clases y objetos;Herencia y polimorfismo;Manejo de excepciones;Archivos
-RDS-210|Análisis de Circuitos|FIS-102||Métodos para calcular voltajes y corrientes en circuitos eléctricos.|Leyes de Kirchhoff;Teoremas de Thévenin y Norton;Circuitos RC y RL;Corriente alterna
-MAT-207|Ecuaciones Diferenciales|MAT-102||Ecuaciones que describen cómo cambian los sistemas; clave para circuitos y señales.|Primer orden;Orden superior;Transformada de Laplace
-ELT-241|Teoría de Campos|FIS-102||Campos eléctricos y magnéticos, base de la propagación de ondas.|Campos vectoriales;Electrostática;Magnetostática;Introducción a las ecuaciones de Maxwell`,
-`MAT-202|Probabilidades y Estadísticas I|MAT-102||Medir y modelar la incertidumbre en los datos.|Probabilidad;Variables aleatorias;Distribuciones;Estadística descriptiva
-INF-221|Programación Ensamblador|INF-211||Programación a muy bajo nivel, cercana al hardware.|Registros e instrucciones;Direccionamiento;Subrutinas;Interrupciones
-MAT-205|Métodos Numéricos|MAT-207||Resolver con computadora problemas matemáticos de forma aproximada.|Errores numéricos;Raíces de ecuaciones;Interpolación;Integración numérica
-INF-220|Estructura de Datos I|INF-210, MAT-101||Organizar los datos para usarlos de forma eficiente.|Pilas y colas;Listas enlazadas;Árboles;Complejidad de algoritmos
-RDS-220|Análisis de Circuitos Electrónicos|RDS-210||Componentes semiconductores y circuitos electrónicos básicos.|Diodos;Transistores;Amplificadores;Fuentes de alimentación`,
-`MAT-302|Probabilidades y Estadísticas II|MAT-202||Inferencia: sacar conclusiones a partir de muestras.|Estimación;Pruebas de hipótesis;Regresión;Correlación
-INF-312|Base de Datos I|INF-220||Diseño de bases de datos relacionales y consultas con SQL.|Modelo entidad-relación;Modelo relacional;Normalización;SQL
-ELT-354|Señales y Sistemas|MAT-207, ELT-241||Cómo se representan y procesan las señales que viajan por una red.|Señales continuas y discretas;Sistemas lineales;Series y transformada de Fourier;Convolución
-RDS-310|Electrónica Aplicada a Redes|RDS-220||Circuitos y dispositivos electrónicos que usan los equipos de comunicación.|Amplificadores;Osciladores;Filtros;Fuentes conmutadas
-ELT-352|Sistemas Lógicos y Digitales I|||Diseño de circuitos digitales combinacionales.|Álgebra booleana;Compuertas;Mapas de Karnaugh;Codificadores y multiplexores
-ELC-201|Diseño de Circuitos Integrados||E|Introducción a cómo se diseñan los chips.|Tecnología CMOS;Diseño de compuertas;Lenguajes de descripción de hardware
-ELC-202|Instrumentación||E|Medir magnitudes físicas y convertirlas en señales eléctricas.|Sensores;Acondicionamiento de señales;Conversión analógica-digital`,
-`INF-323|Sistemas Operativos I|INF-310||Cómo un sistema operativo administra procesos, memoria y archivos.|Procesos e hilos;Planificación;Gestión de memoria;Sistemas de archivos
-INF-322|Base de Datos II|INF-312||SQL avanzado y administración de bases de datos.|Procedimientos y triggers;Transacciones;Índices y optimización;Seguridad
-MAT-329|Investigación Operativa I|MAT-302||Optimizar decisiones con modelos matemáticos.|Programación lineal;Método simplex;Dualidad;Transporte y asignación
-RDS-320|Interpretación de Sistemas y Señales|ELT-354, MAT-205||Análisis práctico de señales y sistemas con herramientas numéricas.|Análisis en frecuencia;Filtrado;Muestreo;Simulación
-ELT-362|Sistemas Lógicos y Digitales II|ELT-352||Circuitos digitales secuenciales y máquinas de estados.|Flip-flops;Contadores y registros;Máquinas de estados;Memorias
-ELC-203|Sistemas de Comunicación SCADA||E|Supervisión y control remoto de procesos industriales.|Arquitectura SCADA;PLC y sensores;Protocolos industriales
-ELC-204|Televisión Digital||E|Cómo se codifica y se transmite el video digital.|Compresión de video;Modulación digital;Estándares de transmisión`,
-`INF-423|Redes I|INF-323, ELT-354||Fundamentos de las redes de datos.|Modelos OSI y TCP/IP;Ethernet;Direccionamiento IP;Enrutamiento básico
-INF-413|Sistemas Operativos II|INF-323||Temas avanzados: concurrencia, sistemas distribuidos y seguridad.|Concurrencia y sincronización;Interbloqueos;Sistemas distribuidos;Seguridad
-MAT-419|Investigación Operativa II|MAT-329||Modelos para decidir en situaciones más complejas.|Programación entera;Redes y flujos;Teoría de colas;Simulación
-ELT-374|Sistemas de Comunicación I|ELT-354, RDS-320||Principios para transmitir información mediante señales.|Modulación AM y FM;Ruido;Ancho de banda;Muestreo y PCM
-RDS-410|Aplicación con Microprocesadores|INF-221, ELT-362||Sistemas basados en microprocesadores y microcontroladores.|Arquitectura de microcontroladores;Puertos y temporizadores;Interrupciones;Comunicación serial
-ELC-205|Domótica||E|Automatización de viviendas y edificios.|Sensores y actuadores;Protocolos domóticos;Control remoto
-ELC-206|Líneas de Transmisión y Antenas||E|Cómo se guían y se radian las ondas.|Líneas de transmisión;Adaptación de impedancias;Tipos de antenas;Propagación`,
-`INF-423|Redes II|INF-423||Redes avanzadas: enrutamiento, conmutación y servicios.|Enrutamiento dinámico;VLAN;Calidad de servicio;Servicios de red
-ECO-449|Preparación y Evaluación de Proyectos|MAT-419||Planificar y evaluar si un proyecto es viable.|Estudio de mercado y técnico;Flujo de caja;VAN y TIR;Evaluación social
-ELT-384|Sistemas de Comunicación II|ELT-374||Comunicaciones digitales y sistemas de mayor complejidad.|Modulación digital;Detección de errores;Multiplexación;Enlaces de microondas y satélite
-RDS-421|Taller de Análisis y Diseño de Redes|INF-433||Diseñar una red completa para un caso real.|Levantamiento de requisitos;Diseño lógico y físico;Direccionamiento;Documentación
-RDS-429|Legislación en Redes y Comunicaciones|INF-433, ELT-374||Normas que regulan las telecomunicaciones y el uso de las redes.|Marco legal de las telecomunicaciones;Espectro radioeléctrico;Protección de datos;Delitos informáticos
-ELC-207|Técnicas de Preparación para Ingeniería||E|Habilidades para estudiar y desempeñarse en ingeniería.|Métodos de estudio;Resolución de problemas;Redacción técnica
-ELC-208|Redes Ad Hoc||E|Redes inalámbricas que se forman sin infraestructura fija.|Topologías móviles;Enrutamiento ad hoc;Redes de sensores`,
-`RDS-511|Gestión y Administración de Redes|8.º semestre||Operar y vigilar una red en funcionamiento.|Monitoreo y SNMP;Gestión de fallas y rendimiento;Gestión de configuraciones;Documentación
-RDS-512|Redes Inalámbricas y Comunicaciones Móviles|||Wi-Fi y redes móviles.|Estándares Wi-Fi;Cobertura y propagación;Redes celulares;Seguridad inalámbrica
-RDS-519|Seguridad en Redes y Transmisión de Datos|||Proteger la información que circula por las redes.|Criptografía;Firewalls y VPN;Detección de intrusiones;Amenazas y buenas prácticas
-INF-511|Taller de Grado I|||Preparación del proyecto de grado.|Perfil del proyecto;Metodología;Plan de trabajo
-INF-513|Tecnología Web|||Cómo funcionan y se construyen las aplicaciones web.|HTML, CSS y JavaScript;Servidores web;Bases de datos en la web;Servicios y APIs`,
-`INF-521|Taller de Grado II|9.º semestre||Desarrollo y defensa del trabajo de grado.|Desarrollo del proyecto;Redacción del documento;Defensa
-GDI-522|Graduación Directa|||Modalidad de graduación de la carrera; los requisitos se consultan en la propia universidad.|`
-];
-const MALLA = MALLA_RAW.map(s => s.split('\n').map(l => { const [code, name, req, el, desc, topics] = l.split('|'); return { code, name, req, el: el === 'E', desc, topics: topics ? topics.split(';') : [] }; }));
-
 // Biblioteca en internet: solo enlaces; el contenido se ve en el sitio original.
-const LIB_CATS = ['Programación web', 'Bases de datos', 'Apps y software', 'Robótica y electrónica', 'Redes y sistemas', 'Computación básica', 'Ciencia', 'Creatividad y diseño', 'Lectura y cultura', 'Descargas'];
+const LIB_CATS = ['Programación web', 'Bases de datos', 'Apps y software', 'Robótica y electrónica', 'Redes y sistemas', 'Computación básica'];
 const LIBRERIA = [
   [0, 'MDN Web Docs', 'developer.mozilla.org', 'La referencia más completa de HTML, CSS y JavaScript, con guías para aprender.', 'https://developer.mozilla.org/es/'],
   [0, 'freeCodeCamp en español', 'freecodecamp.org', 'Artículos y cursos gratuitos para aprender a programar.', 'https://www.freecodecamp.org/espanol/'],
@@ -448,20 +264,6 @@ const LIBRERIA = [
   [5, 'LibreOffice', 'es.libreoffice.org', 'Suite de oficina gratuita y de código abierto.', 'https://es.libreoffice.org/'],
   [5, 'Inkscape', 'inkscape.org', 'Programa gratuito de dibujo vectorial.', 'https://inkscape.org/es/'],
   [5, 'CmapTools', 'cmap.ihmc.us', 'Software gratuito para crear mapas conceptuales.', 'https://cmap.ihmc.us/cmaptools/'],
-  [6, 'PhET Simulaciones', 'phet.colorado.edu', 'Simulaciones interactivas gratuitas de física, química, biología y matemática.', 'https://phet.colorado.edu/es/'],
-  [6, 'NASA', 'nasa.gov', 'Noticias, imágenes y misiones de la agencia espacial estadounidense.', 'https://www.nasa.gov/'],
-  [6, 'Khan Academy: ciencias', 'es.khanacademy.org', 'Lecciones de ciencias en español.', 'https://es.khanacademy.org/science'],
-  [6, 'National Geographic', 'nationalgeographic.es', 'Reportajes de naturaleza, ciencia, historia y cultura.', 'https://www.nationalgeographic.es/'],
-  [7, 'GIMP', 'gimp.org', 'Editor de imágenes gratuito y de código abierto.', 'https://www.gimp.org/'],
-  [7, 'Krita', 'krita.org', 'Programa gratuito de pintura e ilustración digital.', 'https://krita.org/es/'],
-  [7, 'Blender', 'blender.org', 'Modelado 3D y animación, gratuito y de código abierto.', 'https://www.blender.org/'],
-  [7, 'Audacity', 'audacityteam.org', 'Editor de audio gratuito y de código abierto.', 'https://www.audacityteam.org/'],
-  [8, 'Biblioteca Virtual Miguel de Cervantes', 'cervantesvirtual.com', 'Obras de dominio público y estudios sobre literatura en español.', 'https://www.cervantesvirtual.com/'],
-  [8, 'Project Gutenberg', 'gutenberg.org', 'Libros de dominio público para leer o descargar legalmente.', 'https://www.gutenberg.org/'],
-  [8, 'Wikisource', 'es.wikisource.org', 'Biblioteca libre de textos de dominio público.', 'https://es.wikisource.org/'],
-  [8, 'UNESCO', 'unesco.org', 'Información sobre educación, ciencia y cultura en el mundo.', 'https://www.unesco.org/es'],
-  [8, 'Wikipedia en español', 'es.wikipedia.org', 'Enciclopedia libre para empezar a investigar un tema.', 'https://es.wikipedia.org/'],
-  [9, 'Tarjeta navideña (JPG)', 'LLUVIA REDES', 'Descarga la tarjeta navideña ilustrada para compartirla.', 'img/tarjeta-navidena.jpg'],
   [5, 'PSeInt', 'pseint.sourceforge.net', 'Practica algoritmos y pseudocódigo con un intérprete sencillo.', 'https://pseint.sourceforge.net/']
 ];
 
@@ -492,11 +294,9 @@ const MENSAJES = [
 
 /* ---------- 2) FUNCIONES ---------- */
 const $ = (s, r = document) => r.querySelector(s);
-const nz = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Imagen ilustrativa generada como SVG (no necesita archivos externos).
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
 function thumb(catId) {
   const c = typeof catId === 'string' ? CATS[catId] : catId, h = c.hue;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},70%,18%)"/><stop offset="1" stop-color="hsl(${h + 60},75%,38%)"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><g stroke="hsl(${h},90%,75%)" stroke-opacity=".35" stroke-width="2" fill="none"><circle cx="270" cy="30" r="40"/><circle cx="270" cy="30" r="64"/><path d="M0 150h110l20-24h60"/></g><text x="160" y="104" text-anchor="middle" font-family="monospace" font-size="52" font-weight="700" fill="#fff" fill-opacity=".92">${c.glyph}</text></svg>`;
@@ -504,7 +304,7 @@ function thumb(catId) {
 }
 
 // --- Publicaciones: búsqueda + filtros ---
-const state = { cat: 'todas', q: '', group: null, area: null, areaName: '' };
+const state = { cat: 'todas', q: '', group: null };
 function renderChips() {
   const box = $('#chips');
   const items = [['todas', 'Todas'], ...Object.entries(CATS).map(([k, v]) => [k, v.label])];
@@ -513,7 +313,7 @@ function renderChips() {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = label;
     b.setAttribute('aria-pressed', String(state.cat === id && !state.group));
-    b.onclick = () => { state.cat = id; state.group = null; state.area = null; renderPosts(); renderChips(); };
+    b.onclick = () => { state.cat = id; state.group = null; renderPosts(); renderChips(); };
     box.appendChild(b);
   });
 }
@@ -521,22 +321,22 @@ function renderPosts() {
   const q = state.q.trim().toLowerCase();
   const list = POSTS.filter(p =>
     (state.cat === 'todas' || p.cat === state.cat) &&
-    (!state.group || p.group === state.group) && (!state.area || state.area.includes(p.cat)) &&
+    (!state.group || p.group === state.group) &&
     (!q || (p.title + ' ' + p.desc + ' ' + CATS[p.cat].label).toLowerCase().includes(q)));
   const box = $('#posts'); box.innerHTML = '';
   list.forEach(p => {
     const el = document.createElement('article'); el.className = 'card';
-    el.innerHTML = `<img class="thumb" alt="" src="${thumb(p.cat)}"><div class="body"><span class="tag"></span><h3></h3><span class="date"></span><p></p><button class="more" type="button">Leer más</button></div>`;
-    $('.tag', el).textContent = CATS[p.cat].label; $('.date', el).textContent = fmtDate(p.date);
+    el.innerHTML = `<img class="thumb" alt="" src="${thumb(p.cat)}"><div class="body"><span class="tag"></span><h3></h3><p></p><button class="more" type="button">Leer más</button></div>`;
+    $('.tag', el).textContent = CATS[p.cat].label;
     $('h3', el).textContent = p.title; $('p', el).textContent = p.desc;
     $('.more', el).onclick = () => openPost(p);
     box.appendChild(el);
   });
   $('#empty').hidden = list.length > 0;
-  $('#filterInfo').hidden = !(state.group || state.area);
-  $('#filterName').textContent = state.area ? state.areaName : ({ tecnologia: 'Tecnología', programacion: 'Programación' }[state.group] || '');
+  $('#filterInfo').hidden = !state.group;
+  $('#filterName').textContent = { tecnologia: 'Tecnología', programacion: 'Programación' }[state.group] || '';
 }
-$('#clearFilter').onclick = () => { state.group = null; state.area = null; renderPosts(); renderChips(); };
+$('#clearFilter').onclick = () => { state.group = null; renderPosts(); renderChips(); };
 $('#search').addEventListener('input', e => { state.q = e.target.value; renderPosts(); });
 
 // --- Ventana de lectura ---
@@ -545,32 +345,13 @@ function openPost(p) {
   $('#modalBody').innerHTML = `<img class="thumb" alt="" src="${thumb(p.cat || p)}"><span class="tag"></span><h3></h3><p></p><div class="btn-row share-row"></div>`;
   $('#modalBody .tag').textContent = p.tag || CATS[p.cat].label;
   $('#modalBody h3').textContent = p.title; $('#modalBody p').textContent = p.body;
-  if (p.list) { const ul = document.createElement('ul'); p.list.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }); { const a0 = $('#modalBody p'); if (p.listTitle) { const h4 = document.createElement('h4'); h4.textContent = p.listTitle; a0.after(h4); h4.after(ul); } else a0.after(ul); } }
+  if (p.list) { const ul = document.createElement('ul'); p.list.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }); $('#modalBody p').after(ul); }
   if (p.q) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn primary'; b.textContent = 'Ver publicaciones relacionadas';
-    b.onclick = () => { modal.close(); state.q = p.q; $('#search').value = p.q; state.cat = 'todas'; state.group = null; state.area = null; renderPosts(); renderChips(); $('#publicaciones').scrollIntoView(); };
+    b.onclick = () => { modal.close(); state.q = p.q; $('#search').value = p.q; state.cat = 'todas'; state.group = null; renderPosts(); renderChips(); $('#publicaciones').scrollIntoView(); };
     $('#modalBody .share-row').before(b); }
   shareButtons($('#modalBody .share-row'), p.title);
-  decorate(p);
   modal.showModal();
-  modal.scrollTop = 0; $('#modalProg').style.width = '0';
 }
-
-// Complementos del artículo: imagen, fecha, secciones, etiquetas, referencias y artículos relacionados.
-function decorate(p) {
-  const body = $('#modalBody'), anchor = $('.btn.primary', body) || $('.share-row', body);
-  const h4 = t => { const h = document.createElement('h4'); h.textContent = t; return h; };
-  if (p.img) $('.thumb', body).src = (p.img.startsWith('img/') && $('#cardImg')) ? $('#cardImg').src : p.img;
-  if (p.date) $('.tag', body).textContent += ' · ' + fmtDate(p.date);
-  (p.sections || []).forEach(([t, x]) => { const q = document.createElement('p'); q.textContent = x; anchor.before(h4(t), q); });
-  if (p.tags && p.tags.length) { const d = document.createElement('div'); d.className = 'tags'; p.tags.forEach(t => { const s = document.createElement('span'); s.textContent = '#' + t; d.appendChild(s); }); anchor.before(d); }
-  const refs = p.refs || (p.cat && REFS[p.cat]);
-  if (refs) { const ul = document.createElement('ul'); refs.forEach(([t, u]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = u; a.textContent = t + ' ↗'; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.appendChild(a); ul.appendChild(li); }); anchor.before(h4('Para seguir aprendiendo'), ul); }
-  if (p.cat && p.date) {
-    const rel = POSTS.filter(x => x !== p && x.cat === p.cat).slice(0, 3);
-    if (rel.length) { const d = document.createElement('div'); d.className = 'rel'; rel.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = x.title; b.onclick = () => openPost(x); d.appendChild(b); }); anchor.before(h4('Artículos relacionados'), d); }
-  }
-}
-modal.addEventListener('scroll', () => { const m = modal; $('#modalProg').style.width = (m.scrollTop / ((m.scrollHeight - m.clientHeight) || 1) * 100) + '%'; });
 $('#modalClose').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
@@ -599,11 +380,11 @@ function shareButtons(box, text) {
     const a = document.createElement('a'); a.className = 'btn'; a.textContent = n; a.href = href; a.target = '_blank'; a.rel = 'noopener';
     box.appendChild(a);
   });
-  const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn'; copy.textContent = 'Copiar enlace';
+  const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'btn'; copy.textContent = 'Copiar texto';
   copy.onclick = async () => {
     try { await navigator.clipboard.writeText(text + ' ' + url); copy.textContent = '¡Copiado!'; }
     catch (e) { copy.textContent = 'No se pudo copiar'; }
-    setTimeout(() => copy.textContent = 'Copiar enlace', 1800);
+    setTimeout(() => copy.textContent = 'Copiar texto', 1800);
   };
   box.appendChild(copy);
   if (navigator.share) {
@@ -656,25 +437,10 @@ REFLEXIONES.forEach(r => {
 });
 
 // --- Contacto: la idea se guarda solo en este navegador (no hay servidor) ---
-const FORM_ENDPOINT = ''; // Para recibir mensajes: crea un formulario en Formspree (u otro servicio) y pega aquí su URL.
-$('#formNote').textContent = FORM_ENDPOINT
-  ? 'Tu mensaje se envía mediante un servicio externo de formularios. No escribas datos personales innecesarios.'
-  : 'Por ahora este formulario guarda tu mensaje solo en este navegador y no llega a la autora. Para recibir mensajes de visitantes hay que conectar un servicio externo, como Formspree (ver FORM_ENDPOINT en js/script.js).';
-$('#ideaForm').addEventListener('submit', async e => {
+$('#ideaForm').addEventListener('submit', e => {
   e.preventDefault();
-  const ok = $('#ideaOk'), tipo = $('#ideaTopic').value, texto = $('#idea').value;
-  try {
-    if (FORM_ENDPOINT) {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ tipo, mensaje: texto }) });
-      if (!r.ok) throw new Error('envío fallido');
-      ok.textContent = '¡Gracias! Tu mensaje fue enviado.';
-    } else {
-      try { const k = JSON.parse(localStorage.getItem('lr-ideas') || '[]'); k.push({ tipo, texto }); localStorage.setItem('lr-ideas', JSON.stringify(k)); } catch (err) {}
-      ok.textContent = '¡Gracias! Tu mensaje quedó guardado en este navegador.';
-    }
-    $('#idea').value = ''; toast('Mensaje registrado');
-  } catch (err) { ok.textContent = 'No se pudo enviar. Inténtalo de nuevo más tarde.'; }
-  ok.hidden = false;
+  try { const k = JSON.parse(localStorage.getItem('lr-ideas') || '[]'); k.push($('#idea').value); localStorage.setItem('lr-ideas', JSON.stringify(k)); } catch (err) {}
+  $('#ideaOk').hidden = false; $('#idea').value = '';
 });
 shareButtons($('#siteShare'), 'Conoce LLUVIA REDES: conectando ideas, compartiendo conocimientos.');
 
@@ -683,12 +449,12 @@ const menu = $('#menu'), burger = $('#burger');
 burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.textContent = o ? '✕' : '☰'; };
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.textContent = '☰';
-  if (a.dataset.group) { state.group = a.dataset.group; state.area = null; state.cat = 'todas'; state.q = ''; $('#search').value = ''; } else if (a.getAttribute('href') === '#publicaciones') { state.group = null; state.area = null; }
+  if (a.dataset.group) { state.group = a.dataset.group; state.cat = 'todas'; state.q = ''; $('#search').value = ''; } else if (a.getAttribute('href') === '#publicaciones') { state.group = null; }
   renderPosts(); renderChips();
 }));
-$('.hero .btn.primary').addEventListener('click', () => { state.group = null; state.area = null; state.cat = 'todas'; renderPosts(); renderChips(); });
+$('.hero .btn.primary').addEventListener('click', () => { state.group = null; state.cat = 'todas'; renderPosts(); renderChips(); });
 function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('lr-theme', t); } catch (e) {} }
-try { setTheme(localStorage.getItem('lr-theme') || 'light'); } catch (e) { setTheme('light'); }
+try { setTheme(localStorage.getItem('lr-theme') || 'dark'); } catch (e) { setTheme('dark'); }
 $('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
 // --- Botón volver arriba ---
@@ -706,7 +472,7 @@ function fx(canvas, make, step) {
   function loop() { if (!on) return; ctx.clearRect(0, 0, W, H); items.forEach(i => step(ctx, i, W, H)); requestAnimationFrame(loop); }
 }
 fx($('#rain'),
-  (W, H) => ({ x: Math.random() * W, y: Math.random() * H, l: 14 + Math.random() * 40, v: 1.5 + Math.random() * 3, c: Math.random() < .2 ? '184,134,11' : '47,160,111' }),
+  (W, H) => ({ x: Math.random() * W, y: Math.random() * H, l: 14 + Math.random() * 40, v: 1.5 + Math.random() * 3, c: Math.random() < .2 ? '245,196,81' : '94,231,255' }),
   (ctx, d, W, H) => { d.y += d.v; if (d.y > H) { d.y = -d.l; d.x = Math.random() * W; } ctx.strokeStyle = `rgba(${d.c},.45)`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y + d.l); ctx.stroke(); });
 fx($('#snow'),
   (W, H) => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2, v: .3 + Math.random() * .8, o: Math.random() * 6 }),
@@ -765,120 +531,20 @@ function gates() {
 gA.onchange = gB.onchange = gates; gates();
 
 // --- Computación práctica y biblioteca en internet ---
-COMPUTACION.push(...NEW_COMPU);
 renderRes(COMPUTACION, '#compuCards');
-let libCat = -1, libQ = '';
+let libCat = 0;
 function renderLib() {
   const tabs = $('#libTabs'), box = $('#libCards'); tabs.innerHTML = ''; box.innerHTML = '';
-  ['Todas', ...LIB_CATS].forEach((c, i) => {
+  LIB_CATS.forEach((c, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c;
-    b.setAttribute('aria-pressed', String(i - 1 === libCat)); b.onclick = () => { libCat = i - 1; renderLib(); }; tabs.appendChild(b);
+    b.setAttribute('aria-pressed', String(i === libCat)); b.onclick = () => { libCat = i; renderLib(); }; tabs.appendChild(b);
   });
-  const q = nz(libQ);
-  const list = LIBRERIA.filter(r => (libCat < 0 || r[0] === libCat) && (!q || nz(r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + LIB_CATS[r[0]]).includes(q)));
-  $('#libEmpty').hidden = list.length > 0;
-  list.forEach(([cat, title, host, desc, url]) => {
+  LIBRERIA.filter(r => r[0] === libCat).forEach(([, title, host, desc, url]) => {
     const el = document.createElement('article'); el.className = 'card res';
-    const dl = url.startsWith('img/');
-    el.innerHTML = '<span class="tag"></span><h3></h3><p></p><a class="btn ghost"></a>';
+    el.innerHTML = '<span class="tag"></span><h3></h3><p></p><a class="btn ghost" target="_blank" rel="noopener noreferrer"></a>';
     $('.tag', el).textContent = host; $('h3', el).textContent = title; $('p', el).textContent = desc;
-    const a = $('a', el); a.href = dl ? ($('#cardImg') ? $('#cardImg').src : url) : url;
-    if (dl) { a.download = 'tarjeta-navidena-paola-churqui.jpg'; a.textContent = 'Descargar'; }
-    else { a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Abrir sitio ↗'; a.setAttribute('aria-label', 'Abrir ' + title + ' en una pestaña nueva'); }
+    const a = $('a', el); a.href = url; a.textContent = 'Abrir sitio ↗'; a.setAttribute('aria-label', 'Abrir ' + title + ' en una pestaña nueva');
     box.appendChild(el);
   });
 }
-$('#libQ').addEventListener('input', e => { libQ = e.target.value; renderLib(); });
 renderLib();
-
-// ===== Ampliación v2: inicio, áreas, malla, proyectos, buscador general y pie =====
-function postCard(p) {
-  const el = document.createElement('article'); el.className = 'card';
-  el.innerHTML = `<img class="thumb" alt="" src="${thumb(p.cat)}"><div class="body"><span class="tag"></span><h3></h3><span class="date"></span><p></p><button class="more" type="button">Leer más</button></div>`;
-  $('.tag', el).textContent = CATS[p.cat].label; $('.date', el).textContent = fmtDate(p.date); $('h3', el).textContent = p.title; $('p', el).textContent = p.desc;
-  $('.more', el).onclick = () => openPost(p); return el;
-}
-[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6).forEach(p => $('#recentCards').appendChild(postCard(p)));
-POSTS.filter(p => p.featured).slice(0, 3).forEach(p => $('#featCards').appendChild(postCard(p)));
-renderRes(PROYECTOS.slice(0, 1), '#featCards');
-$('#allPostsBtn').onclick = () => { state.group = null; state.area = null; state.cat = 'todas'; state.q = ''; $('#search').value = ''; renderPosts(); renderChips(); };
-FRASES.push(['La curiosidad es el motor del aprendizaje.', 'LLUVIA REDES'], ['Crear es otra forma de entender.', 'LLUVIA REDES'], ['El conocimiento crece cuando se comparte.', 'LLUVIA REDES']);
-function homeQ() { $('#homeQuote').textContent = '«' + FRASES[Math.floor(Math.random() * FRASES.length)][0] + '»'; }
-$('#homeQuoteBtn').onclick = homeQ; homeQ();
-
-function areaGo(a) {
-  const n = POSTS.filter(p => a.cats.includes(p.cat)).length, go = sel => $(sel).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  if (n) { state.area = a.cats; state.areaName = a.t; state.group = null; state.cat = 'todas'; state.q = ''; $('#search').value = ''; renderPosts(); renderChips(); go('#publicaciones'); }
-  else if (a.href) go(a.href); else toast('Esta área todavía no tiene publicaciones. ¡Pronto habrá contenido!');
-}
-AREAS.forEach(a => {
-  const n = POSTS.filter(p => a.cats.includes(p.cat)).length;
-  const el = document.createElement('button'); el.type = 'button'; el.className = 'card res area-card';
-  el.innerHTML = '<span class="ico" aria-hidden="true"></span><h3></h3><p></p><ul></ul><span class="count"></span>';
-  $('.ico', el).textContent = a.ico; $('h3', el).textContent = a.t; $('p', el).textContent = a.d;
-  a.sub.forEach(s => { const li = document.createElement('li'); li.textContent = s; $('ul', el).appendChild(li); });
-  $('.count', el).textContent = n ? n + (n === 1 ? ' publicación' : ' publicaciones') + ' →' : (a.href ? 'Ver sección →' : 'Próximamente');
-  el.onclick = () => areaGo(a); $('#areaCards').appendChild(el);
-});
-
-// Malla de Redes y Telecomunicaciones
-let semIdx = 0;
-function semItem(s, n) {
-  return { tag: s.code + ' · Semestre ' + n + (s.el ? ' · Electiva' : ''), title: s.name, glyph: s.code.slice(0, 3), hue: (s.code.charCodeAt(0) * 13 + n * 25) % 360,
-    body: s.desc + ' (Descripción general del área; no es el programa oficial de la materia.)', list: s.topics.length ? s.topics : null, listTitle: 'Temas que suelen estudiarse',
-    sections: [['Requisito', s.req || 'No se indica requisito en la malla']] };
-}
-function renderSem() {
-  const tabs = $('#semTabs'), box = $('#semCards'); tabs.innerHTML = ''; box.innerHTML = '';
-  MALLA.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = (i + 1) + '.º semestre'; b.setAttribute('aria-pressed', String(i === semIdx)); b.onclick = () => { semIdx = i; renderSem(); }; tabs.appendChild(b); });
-  const note = $('#semNote'); note.hidden = semIdx !== 7; note.textContent = 'En la página fuente, Redes II figura con el código INF-423 (otras materias de este semestre citan INF-433 como requisito).';
-  MALLA[semIdx].forEach(s => {
-    const el = document.createElement('article'); el.className = 'card res';
-    el.innerHTML = '<span class="tag"></span><h3></h3><p></p><button class="more" type="button">Ver más</button>';
-    $('.tag', el).textContent = s.code + (s.el ? ' · Electiva' : ''); $('h3', el).textContent = s.name; $('p', el).textContent = s.req ? 'Requisito: ' + s.req : 'Sin requisito indicado';
-    $('.more', el).onclick = () => openPost(semItem(s, semIdx + 1)); box.appendChild(el);
-  });
-}
-renderSem();
-renderRes(PROYECTOS, '#projCards');
-
-// Buscador general
-const gDlg = $('#searchDlg'), gq = $('#gq');
-function buildIndex() {
-  const ix = [];
-  POSTS.forEach(p => ix.push({ type: 'Publicación', title: p.title, text: p.desc + ' ' + p.body + ' ' + p.tags.join(' ') + ' ' + CATS[p.cat].label, go: () => openPost(p) }));
-  [[COMPUTACION, 'Computación'], [ROBOTICA, 'Robótica'], [EDUCACION, 'Educación'], [PROYECTOS, 'Proyecto']].forEach(([arr, type]) => arr.forEach(r => ix.push({ type, title: r.title, text: r.desc + ' ' + r.body + ' ' + (r.list || []).join(' '), go: () => openPost(r) })));
-  PLAN.forEach((y, yi) => y.m.forEach(([code, name, hrs, units, q]) => ix.push({ type: 'Plan de estudios', title: name, text: code + ' ' + units.join(' '), go: () => openPost({ tag: code + ' · ' + hrs + ' h/semana', title: name, glyph: code.slice(0, 3), hue: (code.charCodeAt(0) * 17 + yi * 60) % 360, body: 'Unidades temáticas de esta materia:', list: units, q }) })));
-  MALLA.forEach((sem, i) => sem.forEach(s => ix.push({ type: 'Redes y Telecom', title: s.name, text: s.code + ' ' + s.desc + ' ' + s.topics.join(' '), go: () => openPost(semItem(s, i + 1)) })));
-  LIBRERIA.forEach(r => ix.push({ type: 'Biblioteca', title: r[1], text: r[2] + ' ' + r[3] + ' ' + LIB_CATS[r[0]], go: () => { if (r[4].startsWith('img/')) location.hash = '#navidad'; else window.open(r[4], '_blank', 'noopener'); } }));
-  AREAS.forEach(a => ix.push({ type: 'Área', title: a.t, text: a.d + ' ' + a.sub.join(' '), go: () => areaGo(a) }));
-  return ix;
-}
-let gIndex = null;
-function gSearch() {
-  const q = nz(gq.value).trim(), ul = $('#gRes'), info = $('#gInfo'); ul.innerHTML = '';
-  if (!q) { info.textContent = 'Escribe una palabra para buscar en publicaciones, tutoriales, materias, proyectos y recursos.'; return; }
-  gIndex = gIndex || buildIndex(); const terms = q.split(/\s+/);
-  const res = gIndex.map(it => { const t = nz(it.title), x = nz(it.text); let s = 0; for (const w of terms) { if (t.includes(w)) s += 3; else if (x.includes(w)) s += 1; else return null; } return { it, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40);
-  info.textContent = res.length ? res.length + (res.length === 40 ? '+' : '') + ' resultados para «' + gq.value.trim() + '»' : 'No encontramos resultados para «' + gq.value.trim() + '». Prueba con otra palabra o revisa la ortografía.';
-  res.forEach(({ it }) => {
-    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = '<span class="type"></span><b></b><small></small>'; $('.type', b).textContent = it.type; $('b', b).textContent = it.title;
-    $('small', b).textContent = it.text.length > 110 ? it.text.slice(0, 110).trim() + '…' : it.text;
-    b.onclick = () => { gDlg.close(); it.go(); }; li.appendChild(b); ul.appendChild(li);
-  });
-}
-$('#searchBtn').onclick = () => { gDlg.showModal(); gq.focus(); gSearch(); };
-$('#gClose').onclick = () => gDlg.close();
-$('#gClear').onclick = () => { gq.value = ''; gSearch(); gq.focus(); };
-gDlg.addEventListener('click', e => { if (e.target === gDlg) gDlg.close(); });
-gq.addEventListener('input', gSearch);
-
-// Menú "Más", progreso de lectura y año del pie
-const moreBtn = $('#moreBtn'), moreMenu = $('#moreMenu');
-moreBtn.onclick = e => { e.stopPropagation(); const o = moreMenu.classList.toggle('open'); moreBtn.setAttribute('aria-expanded', o); };
-document.addEventListener('click', e => { if (!e.target.closest('.more')) { moreMenu.classList.remove('open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { moreMenu.classList.remove('open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
-moreMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { moreMenu.classList.remove('open'); moreBtn.setAttribute('aria-expanded', 'false'); }));
-addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; $('#prog').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, { passive: true });
-$('#year').textContent = new Date().getFullYear();

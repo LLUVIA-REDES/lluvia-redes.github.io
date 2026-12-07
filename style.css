@@ -3,21 +3,20 @@
    Para cambiar colores, edita las variables de :root.
    ========================================================== */
 :root{
-  /* Paleta LLUVIA REDES: verde (crecimiento), azul (tecnología), dorado (creatividad), tonos claros y gris oscuro */
-  --bg:#f6f8f4; --bg2:#e7efe9; --card:#ffffff; --text:#22282a; --muted:#566063;
-  --violet:#1f7a55; --cyan:#1f6fb8; --gold:#8a6508; --border:rgba(34,40,42,.15);
+  --bg:#0b1030; --bg2:#141a4a; --card:rgba(255,255,255,.06); --text:#e8ecff; --muted:#a9b3e0;
+  --violet:#7c5cff; --cyan:#5ee7ff; --gold:#f5c451; --border:rgba(160,180,255,.2);
   --radius:20px; --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  color-scheme:light; box-sizing:border-box;
+  color-scheme:dark; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-:root[data-theme="dark"]{
-  --bg:#171c1e; --bg2:#1f272a; --card:rgba(255,255,255,.06); --text:#e9efec; --muted:#a8b5b0;
-  --violet:#3fbf8a; --cyan:#6bb6ff; --gold:#f0c24b; --border:rgba(190,215,205,.2); color-scheme:dark;
+:root[data-theme="light"]{
+  --bg:#f3f5ff; --bg2:#e4e8ff; --card:#ffffff; --text:#141a3f; --muted:#4a5588;
+  --violet:#5a3fd6; --cyan:#0a7f9e; --gold:#9a6a00; --border:rgba(40,50,120,.18); color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{margin:0;font-family:var(--font);font-size:17px;line-height:1.65;color:var(--text);
-  background:radial-gradient(900px 500px at 85% -5%,rgba(47,160,111,.16),transparent 60%),radial-gradient(700px 500px at -5% 40%,rgba(43,127,208,.10),transparent 60%),var(--bg);
+  background:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.35),transparent 60%),radial-gradient(700px 500px at -5% 40%,rgba(94,231,255,.12),transparent 60%),var(--bg);
   background-attachment:fixed}
 h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
 h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}
@@ -43,7 +42,7 @@ nav a:hover{color:var(--text);background:var(--card)}
 
 /* Botones */
 .btn{display:inline-block;padding:12px 24px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.25s}
-.btn.primary{background:linear-gradient(120deg,var(--violet),#2b7fd0);color:#fff;box-shadow:0 8px 26px rgba(124,92,255,.4)}
+.btn.primary{background:linear-gradient(120deg,var(--violet),#3aa8ff);color:#fff;box-shadow:0 8px 26px rgba(124,92,255,.4)}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(94,231,255,.45)}
 .btn.ghost{border-color:var(--gold);color:var(--text);background:transparent}
 .btn.ghost:hover{background:rgba(245,196,81,.15)}
@@ -79,7 +78,7 @@ nav a:hover{color:var(--text);background:var(--card)}
 input[type=text],input[type=search],select,textarea{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:7px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:linear-gradient(120deg,var(--violet),#2b7fd0);color:#fff;border-color:transparent}
+.chip[aria-pressed="true"]{background:linear-gradient(120deg,var(--violet),#3aa8ff);color:#fff;border-color:transparent}
 .empty{color:var(--muted);text-align:center;padding:30px}
 
 /* Navidad (colores fijos: siempre festiva y nocturna) */
@@ -151,7 +150,7 @@ dialog .thumb{width:100%;border-radius:14px;aspect-ratio:16/9;margin-bottom:14px
 .lab input{margin:6px 0 14px}
 .bits{display:flex;flex-wrap:wrap;gap:6px}
 .bit{width:36px;height:42px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--muted);transition:.25s}
-.bit.on{color:#fff;background:linear-gradient(120deg,var(--cyan),var(--violet));border-color:transparent;box-shadow:0 0 14px rgba(94,231,255,.5)}
+.bit.on{color:#0b1030;background:linear-gradient(120deg,var(--cyan),#9be7ff);border-color:transparent;box-shadow:0 0 14px rgba(94,231,255,.5)}
 #labOut{list-style:none;padding:0;margin:14px 0 0;color:var(--text)}
 .xcard{margin:0 auto 44px;max-width:420px;text-align:center}
 .xcard img{width:100%;height:auto;border-radius:18px;border:3px solid #f5c451;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -174,61 +173,6 @@ dialog .btn{margin:6px 0 10px}
   nav.open{display:flex}
   nav a{padding:12px 8px;font-size:1rem}
 }
-
-/* ===== Ampliación v2: identidad, áreas, buscador, pie ===== */
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
-.skip{position:absolute;left:-999px;top:8px;background:var(--violet);color:#fff;padding:10px 16px;border-radius:10px;z-index:200}
-.skip:focus{left:8px}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan),#e0a82e);z-index:150}
-.wordmark{font-family:Georgia,"Times New Roman",serif;letter-spacing:.16em;font-weight:700}
-.wordmark b{color:var(--cyan);margin-left:.45em}
-.hero-sub{font-size:1.3rem;font-weight:600;margin:.3em 0 .8em;font-family:Georgia,serif}
-.about{max-width:760px}
-.h2s{margin-top:56px}
-.note{color:var(--muted);font-size:.93rem}
-.note a{color:var(--cyan)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.more{position:relative}
-#moreBtn{background:none;border:0;color:var(--muted);font:inherit;font-size:.93rem;padding:10px 12px;border-radius:12px;cursor:pointer}
-#moreBtn:hover{background:var(--card);color:var(--text)}
-#moreMenu{display:none;position:absolute;right:0;top:100%;min-width:230px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:8px;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.18);z-index:60}
-#moreMenu.open{display:flex}
-.chip{padding:10px 16px;min-height:40px}
-.icon-btn{width:44px;height:44px}
-.card .date{font-size:.8rem;color:var(--muted)}
-.card .tag{border-color:var(--gold);color:var(--gold)}
-.area-card{cursor:pointer;text-align:left;font:inherit;color:inherit}
-.area-card .count{margin-top:auto;font-size:.85rem;color:var(--cyan);font-weight:600}
-.area-card ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.area-card li{font-size:.78rem;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted)}
-.lib-tools{margin:16px 0 4px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.tags span{font-size:.8rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
-.rel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-dialog h4{margin:16px 0 4px;font-size:1rem;color:var(--cyan)}
-dialog li a{color:var(--cyan)}
-.prog{position:sticky;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:5}
-dialog#searchDlg{max-width:700px;padding:18px;max-height:85vh}
-.sd-top{display:flex;gap:8px;align-items:center}
-.sd-top input{flex:1;min-width:0}
-.gres{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.gres button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:44px}
-.gres button:hover{border-color:var(--cyan)}
-.gres small{display:block;color:var(--muted)}
-.gres .type{color:var(--gold);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.site-footer{text-align:left;padding:44px 22px 28px;background:var(--bg2)}
-.foot-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
-.foot-grid h3{font-size:1.1rem;margin-bottom:8px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;padding:5px 0}
-.foot-col a:hover{color:var(--cyan)}
-.signature-s{font-style:italic;color:var(--muted)}
-.site-footer .copy{max-width:1100px;margin:26px auto 0;border-top:1px solid var(--border);padding-top:16px;font-size:.88rem}
-@media (max-width:1180px){
-  #moreBtn{display:none}
-  #moreMenu{display:flex;position:static;border:0;box-shadow:none;background:none;padding:0;min-width:0}
-}
-@media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
 
 /* Adaptable */
 @media (max-width:900px){
