@@ -3,49 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LLUVIBOT · Conectando ideas, compartiendo conocimientos</title>
-<meta name="description" content="Un espacio donde la tecnología, las ideas y la creatividad se conectan para compartir conocimientos.">
-
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-
+<title>LLUVIA REDES · Conectando ideas, compartiendo conocimientos</title>
+<meta name="description" content="LLUVIA REDES es un espacio para descubrir, aprender, crear y compartir conocimientos: tecnología, programación, educación, ciencia, robótica, creatividad, cultura y reflexiones.">
+<meta name="keywords" content="LLUVIA REDES, aprendizaje, tecnología, programación, educación, ciencia, robótica, creatividad, cultura, tutoriales, recursos">
+<meta name="author" content="Paola Churqui">
+<meta name="theme-color" content="#1f7a55">
+<link rel="canonical" href="https://lluvia-redes.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="LLUVIA REDES">
+<meta property="og:title" content="LLUVIA REDES · Conectando ideas, compartiendo conocimientos">
+<meta property="og:description" content="Un espacio para descubrir, aprender, crear y compartir conocimientos de diferentes áreas.">
+<meta property="og:url" content="https://lluvia-redes.github.io/">
+<meta property="og:image" content="https://lluvia-redes.github.io/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LLUVIA REDES","url":"https://lluvia-redes.github.io/","description":"Espacio para descubrir, aprender, crear y compartir conocimientos.","inLanguage":"es","author":{"@type":"Person","name":"Paola Churqui"}}</script>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="prog" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== ENCABEZADO Y MENÚ ===== -->
 <header class="site-header">
-  <a class="brand" href="#inicio"><img src="logo.svg" alt="" width="34" height="34"><span>LLuviBot</span></a>
+  <a class="brand" href="#inicio" aria-label="LLUVIA REDES, ir al inicio"><img src="img/logo.svg" alt="" width="36" height="36"><span class="wordmark">LLUVIA<b>REDES</b></span></a>
   <nav id="menu" aria-label="Menú principal">
     <a href="#inicio">Inicio</a>
-    <a href="#navidad">Navidad y Año Nuevo</a>
+    <a href="#areas">Áreas</a>
     <a href="#publicaciones" data-group="tecnologia">Tecnología</a>
     <a href="#publicaciones" data-group="programacion">Programación</a>
     <a href="#robotica">Robótica</a>
     <a href="#educacion">Educación</a>
-    <a href="#computacion">Computación</a>
-    <a href="#biblioteca">Biblioteca</a>
-    <a href="#reflexiones">Reflexiones</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#proyectos">Proyectos</a>
+    <div class="more">
+      <button id="moreBtn" type="button" aria-expanded="false" aria-controls="moreMenu">Más ▾</button>
+      <div id="moreMenu">
+        <a href="#navidad">Navidad y Año Nuevo</a>
+        <a href="#redes-telecom">Redes y Telecomunicaciones</a>
+        <a href="#computacion">Computación</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#reflexiones">Reflexiones</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
   </nav>
+  <button id="searchBtn" class="icon-btn" type="button" aria-label="Buscar en todo el sitio">🔍</button>
   <button id="themeBtn" class="icon-btn" type="button" aria-label="Cambiar entre modo claro y oscuro">◐</button>
   <button id="burger" class="icon-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
 </header>
 
-<main>
+<main id="main">
 <!-- ===== INICIO ===== -->
 <section id="inicio" class="hero">
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <p class="chip-line">&lt;/&gt; tecnología · ideas · creatividad</p>
-    <h1>Bienvenidos a <span class="glow-text">LLUVIBOT</span></h1>
-    <p class="hero-text">Un espacio donde la tecnología, las ideas y la creatividad se conectan para compartir conocimientos, descubrir nuevas posibilidades y aprender algo nuevo cada día.</p>
+    <p class="chip-line">descubrir · aprender · crear · compartir</p>
+    <h1>Bienvenido a <span class="glow-text">LLUVIA REDES</span></h1>
+    <p class="hero-sub">Un espacio para descubrir, aprender, crear y compartir conocimientos.</p>
+    <p class="hero-text">El conocimiento no tiene límites. En LLUVIA REDES encontrarás ideas, recursos, experiencias y proyectos de diferentes áreas, con el propósito de despertar la curiosidad, fomentar el aprendizaje y compartir aquello que nos inspira.</p>
     <p class="slogan">«Conectando ideas, compartiendo conocimientos»</p>
     <div class="btn-row">
-      <a class="btn primary" href="#publicaciones">Explorar publicaciones</a>
+      <a class="btn primary" href="#areas">Explorar contenidos</a>
+      <a class="btn ghost" href="#proyecto">Conocer el proyecto</a>
       <a class="btn ghost" href="#navidad">Navidad y Año Nuevo 2027</a>
     </div>
     <p class="signature">Paola Churqui</p>
   </div>
+</section>
+
+<!-- ===== CONOCE EL PROYECTO ===== -->
+<section id="proyecto" class="wrap">
+  <h2>Conoce el proyecto</h2>
+  <div class="about">
+    <p>Un espacio donde la tecnología, las ideas y la creatividad se conectan para compartir conocimientos, descubrir nuevas posibilidades y aprender algo nuevo cada día.</p>
+    <p>LLUVIA REDES reúne publicaciones, tutoriales, recursos, proyectos y reflexiones de áreas muy distintas: tecnología, programación, educación, ciencia, robótica, creatividad, cultura y vida cotidiana. La tecnología es una parte importante, pero no la única protagonista.</p>
+    <p class="signature">Paola Churqui</p>
+  </div>
+</section>
+
+<!-- ===== ÁREAS DEL CONOCIMIENTO ===== -->
+<section id="areas" class="band">
+  <div class="wrap">
+    <h2>Áreas del conocimiento</h2>
+    <p class="lead">Elige un área para explorar. Las categorías crecen con el sitio: algunas ya tienen publicaciones y otras llegarán pronto.</p>
+    <div class="grid" id="areaCards"></div>
+  </div>
+</section>
+
+<!-- ===== PUBLICACIONES RECIENTES Y RECOMENDADAS ===== -->
+<section id="recientes" class="wrap">
+  <h2>Publicaciones recientes</h2>
+  <div class="grid" id="recentCards"></div>
+  <div class="btn-row"><a class="btn ghost" id="allPostsBtn" href="#publicaciones">Ver todas las publicaciones</a></div>
+  <h2 class="h2s">Contenido recomendado</h2>
+  <div class="grid" id="featCards"></div>
+  <figure class="quote"><blockquote id="homeQuote"></blockquote><figcaption>Una idea para empezar</figcaption></figure>
+  <button class="btn ghost" id="homeQuoteBtn" type="button">Otra frase</button>
 </section>
 
 <!-- ===== COMPETENCIAS ===== -->
@@ -66,13 +121,8 @@
     <blockquote class="xmas-msg">Que esta Navidad nos recuerde el valor de compartir, agradecer y mantener la esperanza. Que el Año Nuevo 2027 llegue con nuevas oportunidades, aprendizajes, salud, paz y muchos motivos para sonreír.</blockquote>
 
     <figure class="xcard">
-      <img src="tarjeta-navidena.jpg" alt="Tarjeta navideña dibujada a mano: una mano verde sostiene un adorno rojo con la frase Feliz Navidad sobre un árbol en zigzag" width="800" height="1313">
-      <figcaption>
-        <a class="btn" href="tarjeta-navidena-hd.png"
-   download="tarjeta-navidena-paola-churqui.png">
-   Descargar tarjeta
-</a>
-        <div class="btn-row share-row" id="xcardShare"></div></figcaption>
+      <img id="cardImg" src="img/tarjeta-navidena.jpg" alt="Tarjeta navideña dibujada a mano: una mano verde sostiene un adorno rojo con la frase Feliz Navidad sobre un árbol en zigzag" width="800" height="1313">
+      <figcaption><a class="btn" href="img/tarjeta-navidena-hd.png" download="tarjeta-navidena-paola-churqui.png">Descargar tarjeta</a><div class="btn-row share-row" id="xcardShare"></div></figcaption>
     </figure>
     <div class="card-maker">
       <div class="maker-form">
@@ -102,8 +152,8 @@
 
 <!-- ===== TECNOLOGÍA Y PROGRAMACIÓN ===== -->
 <section id="publicaciones" class="wrap">
-  <h2>Tecnología y Programación</h2>
-  <p class="lead">Publicaciones para aprender paso a paso. Busca por tema o filtra por categoría.</p>
+  <h2>Publicaciones</h2>
+  <p class="lead">Tecnología, programación, ciencia, creatividad, cultura y más. Busca por tema o filtra por categoría.</p>
   <div class="tools">
     <label class="sr" for="search">Buscar publicaciones</label>
     <input id="search" type="search" placeholder="Buscar: SQL, PHP, Git…">
@@ -145,6 +195,18 @@
   </div>
 </section>
 
+<!-- ===== REDES Y TELECOMUNICACIONES ===== -->
+<section id="redes-telecom" class="band">
+  <div class="wrap">
+    <h2>Redes y Telecomunicaciones</h2>
+    <p class="lead">Introducción a las materias de una malla curricular de Ingeniería en Redes y Telecomunicaciones de diez semestres. Son explicaciones generales y propias para curiosear y orientarte; no reemplazan los programas oficiales.</p>
+    <p class="note">Fuente de la lista de materias y requisitos: <a href="http://network-uagrm.blogspot.com/p/mallas-curriculares.html" target="_blank" rel="noopener noreferrer">Curricula Ing. Redes y Telecomunicaciones ↗</a>. Las materias electivas están marcadas.</p>
+    <div class="chips" id="semTabs" role="group" aria-label="Semestres"></div>
+    <p class="note" id="semNote" hidden></p>
+    <div class="grid" id="semCards"></div>
+  </div>
+</section>
+
 <!-- ===== COMPUTACIÓN PRÁCTICA ===== -->
 <section id="computacion" class="wrap">
   <h2>Computación práctica</h2>
@@ -156,10 +218,19 @@
 <section id="biblioteca" class="band">
   <div class="wrap">
     <h2>Biblioteca en internet</h2>
-    <p class="lead">Sitios recomendados para seguir aprendiendo. Cada tarjeta abre la página original en otra pestaña: LLUVIBOT solo guarda el enlace y no aloja ni copia esos contenidos.</p>
+    <p class="lead">Sitios recomendados para seguir aprendiendo. Cada tarjeta abre la página original en otra pestaña: LLUVIA REDES solo guarda el enlace y no aloja ni copia esos contenidos.</p>
+    <div class="lib-tools"><label class="sr" for="libQ">Buscar en la biblioteca</label><input id="libQ" type="search" placeholder="Buscar en la biblioteca…"></div>
     <div class="chips" id="libTabs" role="group" aria-label="Categorías de la biblioteca"></div>
+    <p class="empty" id="libEmpty" hidden>No hay recursos que coincidan. Prueba con otra palabra o elige «Todas».</p>
     <div class="grid" id="libCards"></div>
   </div>
+</section>
+
+<!-- ===== PROYECTOS Y EXPERIENCIAS ===== -->
+<section id="proyectos" class="wrap">
+  <h2>Proyectos y experiencias</h2>
+  <p class="lead">Aquí se documentan proyectos reales: qué se quiso lograr, con qué herramientas, cómo fue el proceso y qué se aprendió. Irán sumándose más, de cualquier área.</p>
+  <div class="grid" id="projCards"></div>
 </section>
 
 <!-- ===== REFLEXIONES ===== -->
@@ -177,21 +248,39 @@
   <h2>Contacto</h2>
   <p class="lead">¿Qué tema te gustaría aprender aquí? Cuéntalo en una línea. Este sitio no pide ni muestra datos personales.</p>
   <form id="ideaForm">
+    <label for="ideaTopic">Tipo de mensaje</label>
+    <select id="ideaTopic"><option>Sugerencia de tema</option><option>Comentario</option><option>Propuesta de colaboración</option><option>Aviso de error en el sitio</option></select>
     <label for="idea">Tu idea o sugerencia</label>
-    <textarea id="idea" rows="3" maxlength="240" required></textarea>
+    <textarea id="idea" rows="3" maxlength="400" required></textarea>
     <button class="btn primary" type="submit">Enviar idea</button>
-    <p id="ideaOk" class="ok" role="status" hidden>¡Gracias! Tu idea quedó guardada en este navegador.</p>
+    <p id="ideaOk" class="ok" role="status" hidden></p>
   </form>
-  <h3>Comparte LLUVIBOT</h3>
+  <p class="note" id="formNote"></p>
+  <h3>Comparte LLUVIA REDES</h3>
   <div class="btn-row share-row" id="siteShare"></div>
 </section>
 </main>
 
-<footer class="site-footer"><strong>LLUVIBOT</strong> · «Conectando ideas, compartiendo conocimientos» · Paola Churqui</footer>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><strong class="wordmark">LLUVIA<b>REDES</b></strong><p>«Conectando ideas, compartiendo conocimientos»</p><p class="signature-s">Paola Churqui</p></div>
+    <div class="foot-col"><h3>Categorías</h3><a href="#areas">Áreas del conocimiento</a><a href="#publicaciones">Publicaciones</a><a href="#robotica">Robótica</a><a href="#educacion">Educación</a><a href="#redes-telecom">Redes y Telecomunicaciones</a><a href="#computacion">Computación</a></div>
+    <div class="foot-col"><h3>Explorar</h3><a href="#proyectos">Proyectos</a><a href="#biblioteca">Biblioteca</a><a href="#reflexiones">Reflexiones</a><a href="#navidad">Navidad y Año Nuevo</a><a href="#contacto">Contacto y sugerencias</a></div>
+  </div>
+  <p class="copy">© <span id="year">2026</span> LLUVIA REDES. Todos los derechos reservados. Los textos son de elaboración propia; los sitios enlazados pertenecen a sus respectivos autores.</p>
+</footer>
 
 <!-- Ventana de lectura de publicaciones -->
-<dialog id="modal"><article><button class="icon-btn close" id="modalClose" type="button" aria-label="Cerrar">✕</button><div id="modalBody"></div></article></dialog>
+<dialog id="searchDlg" aria-label="Buscar en todo el sitio">
+  <div class="sd">
+    <div class="sd-top"><label class="sr" for="gq">Buscar en todo el sitio</label><input id="gq" type="search" placeholder="Buscar temas, materias, recursos…" autocomplete="off"><button class="btn ghost" id="gClear" type="button">Limpiar</button><button class="icon-btn" id="gClose" type="button" aria-label="Cerrar búsqueda">✕</button></div>
+    <p class="note" id="gInfo" role="status"></p>
+    <ul id="gRes" class="gres"></ul>
+  </div>
+</dialog>
+<dialog id="modal"><div class="prog" id="modalProg"></div><article><button class="icon-btn close" id="modalClose" type="button" aria-label="Cerrar">✕</button><div id="modalBody"></div></article></dialog>
 <button id="toTop" class="icon-btn" type="button" aria-label="Volver al inicio" hidden>↑</button>
-<script src="script.js"></script>
+
+<script src="js/script.js"></script>
 </body>
 </html>
